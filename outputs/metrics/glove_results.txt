@@ -1,0 +1,11 @@
+Glove CNN Test Results
+======================
+Accuracy: 85.77%
+Precision: 82.62%
+Recall: 90.59%
+F1 Score: 86.42%
+Average inference time: 0.167 ms/image
+
+Confusion Matrix:
+[[366  38]
+ [ 77 327]]

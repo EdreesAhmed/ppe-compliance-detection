@@ -1,0 +1,11 @@
+Vest CNN Test Results
+=====================
+Accuracy: 73.77%
+Precision: 73.77%
+Recall: 73.77%
+F1 Score: 73.77%
+Average inference time: 0.876 ms/image
+
+Confusion Matrix:
+[[45 16]
+ [16 45]]

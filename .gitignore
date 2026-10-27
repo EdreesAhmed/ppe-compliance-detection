@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+ppe_env/
+.venv/
+venv/
+
+# Large datasets
+data/raw/
+data/processed/
+
+# YOLO training runs
+runs/
+
+# Temporary/generated image outputs
+outputs/crops/
+outputs/regions/
+outputs/detections/
+
+# Downloadable YOLO weights
+yolo11n.pt
+yolo11n-pose.pt
+
+# OS/editor files
+.DS_Store
+*.swp
+*~

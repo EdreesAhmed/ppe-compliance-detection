@@ -1,0 +1,22 @@
+GLASSES CUSTOM CNN V2 TEST RESULTS
+==================================
+
+Accuracy:  86.55%
+Precision: 90.95%
+Recall:    81.17%
+F1 Score:  85.78%
+Average inference time: 0.966 ms/image
+
+Confusion Matrix:
+[[181  42]
+ [ 18 205]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     glasses       0.91      0.81      0.86       223
+  no_glasses       0.83      0.92      0.87       223
+
+    accuracy                           0.87       446
+   macro avg       0.87      0.87      0.87       446
+weighted avg       0.87      0.87      0.87       446

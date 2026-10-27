@@ -1,0 +1,22 @@
+HELMET CUSTOM CNN V2 TEST RESULTS
+=================================
+
+Accuracy:  86.46%
+Precision: 83.02%
+Recall:    91.67%
+F1 Score:  87.13%
+Average inference time: 1.167 ms/image
+
+Confusion Matrix:
+[[88  8]
+ [18 78]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      helmet       0.83      0.92      0.87        96
+   no_helmet       0.91      0.81      0.86        96
+
+    accuracy                           0.86       192
+   macro avg       0.87      0.86      0.86       192
+weighted avg       0.87      0.86      0.86       192

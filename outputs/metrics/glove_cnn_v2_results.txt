@@ -1,0 +1,22 @@
+GLOVE CUSTOM CNN V2 TEST RESULTS
+================================
+
+Accuracy:  90.59%
+Precision: 94.09%
+Recall:    86.63%
+F1 Score:  90.21%
+Average inference time: 0.889 ms/image
+
+Confusion Matrix:
+[[350  54]
+ [ 22 382]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+       glove       0.94      0.87      0.90       404
+    no_glove       0.88      0.95      0.91       404
+
+    accuracy                           0.91       808
+   macro avg       0.91      0.91      0.91       808
+weighted avg       0.91      0.91      0.91       808

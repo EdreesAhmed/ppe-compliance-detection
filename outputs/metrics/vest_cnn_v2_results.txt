@@ -1,0 +1,22 @@
+VEST CUSTOM CNN V2 TEST RESULTS
+===============================
+
+Accuracy:  91.80%
+Precision: 98.11%
+Recall:    85.25%
+F1 Score:  91.23%
+Average inference time: 1.466 ms/image
+
+Confusion Matrix:
+[[60  1]
+ [ 9 52]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     no_vest       0.87      0.98      0.92        61
+        vest       0.98      0.85      0.91        61
+
+    accuracy                           0.92       122
+   macro avg       0.93      0.92      0.92       122
+weighted avg       0.93      0.92      0.92       122

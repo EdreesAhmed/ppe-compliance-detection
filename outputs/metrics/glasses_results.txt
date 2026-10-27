@@ -1,0 +1,11 @@
+Helmet CNN Test Results
+=======================
+Accuracy: 60.31%
+Precision: 60.85%
+Recall: 57.85%
+F1 Score: 59.31%
+Average inference time: 0.261 ms/image
+
+Confusion Matrix:
+[[129  94]
+ [ 83 140]]
