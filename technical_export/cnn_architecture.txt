@@ -1,0 +1,82 @@
+CustomCNNv2(
+  (features): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (2): ReLU()
+    (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (5): ReLU()
+    (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (7): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (8): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (9): ReLU()
+    (10): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (11): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (12): ReLU()
+    (13): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (14): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (15): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (16): ReLU()
+    (17): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (18): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (19): ReLU()
+    (20): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (21): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (22): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (23): ReLU()
+    (24): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (25): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (26): ReLU()
+    (27): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (28): AdaptiveAvgPool2d(output_size=(1, 1))
+  )
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Dropout(p=0.4, inplace=False)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ReLU()
+    (4): Dropout(p=0.3, inplace=False)
+    (5): Linear(in_features=128, out_features=2, bias=True)
+  )
+)
+
+Total parameters: 1,207,330
+Trainable parameters: 1,207,330
+
+LAYER PARAMETERS
+features.0.weight: shape=(32, 3, 3, 3), parameters=864
+features.0.bias: shape=(32,), parameters=32
+features.1.weight: shape=(32,), parameters=32
+features.1.bias: shape=(32,), parameters=32
+features.3.weight: shape=(32, 32, 3, 3), parameters=9216
+features.3.bias: shape=(32,), parameters=32
+features.4.weight: shape=(32,), parameters=32
+features.4.bias: shape=(32,), parameters=32
+features.7.weight: shape=(64, 32, 3, 3), parameters=18432
+features.7.bias: shape=(64,), parameters=64
+features.8.weight: shape=(64,), parameters=64
+features.8.bias: shape=(64,), parameters=64
+features.10.weight: shape=(64, 64, 3, 3), parameters=36864
+features.10.bias: shape=(64,), parameters=64
+features.11.weight: shape=(64,), parameters=64
+features.11.bias: shape=(64,), parameters=64
+features.14.weight: shape=(128, 64, 3, 3), parameters=73728
+features.14.bias: shape=(128,), parameters=128
+features.15.weight: shape=(128,), parameters=128
+features.15.bias: shape=(128,), parameters=128
+features.17.weight: shape=(128, 128, 3, 3), parameters=147456
+features.17.bias: shape=(128,), parameters=128
+features.18.weight: shape=(128,), parameters=128
+features.18.bias: shape=(128,), parameters=128
+features.21.weight: shape=(256, 128, 3, 3), parameters=294912
+features.21.bias: shape=(256,), parameters=256
+features.22.weight: shape=(256,), parameters=256
+features.22.bias: shape=(256,), parameters=256
+features.24.weight: shape=(256, 256, 3, 3), parameters=589824
+features.24.bias: shape=(256,), parameters=256
+features.25.weight: shape=(256,), parameters=256
+features.25.bias: shape=(256,), parameters=256
+classifier.2.weight: shape=(128, 256), parameters=32768
+classifier.2.bias: shape=(128,), parameters=128
+classifier.5.weight: shape=(2, 128), parameters=256
+classifier.5.bias: shape=(2,), parameters=2

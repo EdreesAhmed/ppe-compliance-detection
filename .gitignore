@@ -29,3 +29,14 @@ yolo11n-pose.pt
 .DS_Store
 *.swp
 *~
+
+# Live camera images and experimental captures
+outputs/camera/
+outputs/experiments/
+outputs/live_gui_*.jpg
+
+# Export packages
+*.tar.gz
+
+# Temporary GUI backups
+experiments/archive/live_gui_before_*.py

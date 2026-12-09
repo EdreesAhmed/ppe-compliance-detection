@@ -9,7 +9,7 @@ from ultralytics import YOLO
 # CONFIGURATION
 # ============================================================
 
-IMAGE_PATH = "data/raw/person.jpg"
+DEFAULT_IMAGE_PATH = "data/raw/person.jpg"
 
 PERSON_MODEL_PATH = "yolo11n.pt"
 POSE_MODEL_PATH = "yolo11n-pose.pt"
@@ -56,7 +56,7 @@ os.makedirs(
 
 
 # ============================================================
-# PERSON-CROP SETTINGS
+# PERSON CROP SETTINGS
 # ============================================================
 
 SIDE_PADDING = 0.10
@@ -71,7 +71,7 @@ BOTTOM_PADDING = 0.05
 KEYPOINT_CONFIDENCE = 0.25
 
 
-# COCO keypoints
+# COCO pose keypoints
 NOSE = 0
 
 LEFT_EYE = 1
@@ -95,29 +95,37 @@ RIGHT_HIP = 12
 
 # ============================================================
 # STAGE 1
-# PERSON DETECTION + PADDED PERSON CROP
+# PERSON DETECTION + PADDED CROP
 # ============================================================
 
-def crop_person():
+def crop_person(
+    image_path=DEFAULT_IMAGE_PATH
+):
 
     print()
     print(
         "========== PERSON DETECTION =========="
     )
 
+
     image = cv2.imread(
-        IMAGE_PATH
+        image_path
     )
+
 
     if image is None:
 
         raise FileNotFoundError(
-            f"Could not read image: {IMAGE_PATH}"
+            f"Could not read image: {image_path}"
         )
 
 
     img_h, img_w = image.shape[:2]
 
+
+    print(
+        f"Input image: {image_path}"
+    )
 
     print(
         f"Original image size: "
@@ -126,7 +134,7 @@ def crop_person():
 
 
     # --------------------------------------------------------
-    # Load person detector
+    # Load YOLO person detector
     # --------------------------------------------------------
 
     model = YOLO(
@@ -154,6 +162,7 @@ def crop_person():
     for result in results:
 
         if result.boxes is None:
+
             continue
 
 
@@ -184,7 +193,7 @@ def crop_person():
 
 
     # --------------------------------------------------------
-    # Original YOLO bounding box
+    # Original YOLO person box
     # --------------------------------------------------------
 
     x1, y1, x2, y2 = best_box
@@ -241,7 +250,6 @@ def crop_person():
     )
 
 
-    # Clamp to ORIGINAL image bounds
     px1 = max(
         0,
         x1 - side_pad
@@ -321,7 +329,7 @@ def crop_person():
     )
 
 
-    # Padded box
+    # Padded crop box
     cv2.rectangle(
         preview,
         (px1, py1),
@@ -403,13 +411,6 @@ def extract_regions():
     )
 
 
-    # --------------------------------------------------------
-    # Load the SAVED person crop
-    #
-    # Keeping this step preserves the behavior of the original
-    # two-script pipeline.
-    # --------------------------------------------------------
-
     image = cv2.imread(
         PERSON_CROP_PATH
     )
@@ -432,12 +433,13 @@ def extract_regions():
 
 
     # --------------------------------------------------------
-    # Load pose model
+    # Load YOLO pose model
     # --------------------------------------------------------
 
     print(
         "Loading YOLO pose model..."
     )
+
 
     model = YOLO(
         POSE_MODEL_PATH
@@ -464,7 +466,7 @@ def extract_regions():
 
 
     # --------------------------------------------------------
-    # Highest-confidence detected person
+    # Select highest-confidence pose
     # --------------------------------------------------------
 
     if result.boxes is not None:
@@ -475,11 +477,13 @@ def extract_regions():
             .numpy()
         )
 
+
         person_index = int(
             np.argmax(
                 confidences
             )
         )
+
 
     else:
 
@@ -505,6 +509,7 @@ def extract_regions():
             .numpy()
         )
 
+
     else:
 
         kp_conf = np.ones(
@@ -521,6 +526,7 @@ def extract_regions():
         x, y = keypoints[
             index
         ]
+
 
         return (
             kp_conf[index]
@@ -556,6 +562,7 @@ def extract_regions():
             img_h,
             int(y2)
         )
+
 
         return (
             x1,
@@ -609,8 +616,7 @@ def extract_regions():
 
 
         print(
-            f"Saved {name}: "
-            f"{path}"
+            f"Saved {name}: {path}"
         )
 
 
@@ -643,6 +649,7 @@ def extract_regions():
             right_shoulder[0]
             - left_shoulder[0]
         )
+
 
     else:
 
@@ -696,10 +703,12 @@ def extract_regions():
             face_points
         )
 
+
         face_center = np.mean(
             face_points,
             axis=0
         )
+
 
     else:
 
@@ -709,7 +718,6 @@ def extract_regions():
         ])
 
 
-    # Tuned helmet crop geometry
     head_width = (
         shoulder_width * 1.00
     )
@@ -961,7 +969,7 @@ def extract_regions():
 
 
     # ========================================================
-    # SAVE CROPS
+    # SAVE PPE CROPS
     # ========================================================
 
     save_crop(
@@ -991,7 +999,7 @@ def extract_regions():
 
 
     # ========================================================
-    # PREVIEW IMAGE
+    # REGION PREVIEW
     # ========================================================
 
     preview = image.copy()
@@ -1088,7 +1096,9 @@ def main():
     )
 
 
-    crop_person()
+    crop_person(
+        DEFAULT_IMAGE_PATH
+    )
 
     extract_regions()
 
