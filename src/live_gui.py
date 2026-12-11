@@ -2093,6 +2093,33 @@ def build_dashboard(
 
 def find_camera():
 
+    import os
+
+    saved_camera = os.environ.get("PPE_CAMERA")
+
+    if saved_camera:
+
+        print("Opening saved camera:", saved_camera)
+
+        camera = cv2.VideoCapture(
+            saved_camera, cv2.CAP_V4L2
+        )
+
+        if camera.isOpened():
+
+            for _ in range(10):
+                ok, frame = camera.read()
+
+                if ok and frame is not None:
+                    return camera
+
+        camera.release()
+
+        raise RuntimeError(
+            "Saved camera could not be opened."
+        )
+
+
     from glob import glob
 
     print("Searching for available cameras...")
@@ -2404,6 +2431,9 @@ def finish_capture_batch(trial):
     return "COMPLETE", "BATCH SAVED"
 
 
+from gate_control import GateController
+
+
 def main():
 
     camera = find_camera()
@@ -2457,6 +2487,8 @@ def main():
     last_frame_time = time.perf_counter()
 
     fps = 0.0
+
+    gate_controller = GateController()
 
     print()
     print("Live GUI started.")
@@ -2525,6 +2557,13 @@ def main():
                     final_status = "WAITING"
                     access_decision = "KEEP GATE CLOSED"
 
+                # Physical gate control
+                gate_controller.update(
+                    person_present=(latest_result["person_box"] is not None),
+                    access=access_decision,
+                    testing=(trial is not None)
+                )
+
                 # Official recording only after countdown
 
                 if trial is not None:
@@ -2590,14 +2629,14 @@ def main():
             dashboard = cv2.copyMakeBorder(
                 dashboard,
                 0,
-                145,
+                180,
                 0,
                 0,
                 cv2.BORDER_CONSTANT,
                 value=(28, 28, 28)
             )
 
-            panel_y = dashboard.shape[0] - 145
+            panel_y = dashboard.shape[0] - 180
 
             cv2.putText(
                 dashboard,
@@ -2658,6 +2697,16 @@ def main():
                 0.42,
                 (220, 220, 220),
                 1
+            )
+
+            cv2.putText(
+                dashboard,
+                "HARDWARE: " + gate_controller.message,
+                (20, panel_y + 165),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                (0, 220, 255),
+                2
             )
 
             cv2.imshow(
@@ -2784,6 +2833,7 @@ def main():
 
     finally:
 
+        gate_controller.close()
         camera.release()
         cv2.destroyAllWindows()
 

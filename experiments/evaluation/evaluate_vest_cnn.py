@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 # --------------------------------------------------
 
 DATA_DIR = "data/processed/vest/test"
-MODEL_PATH = "models/vest_cnn.pth"
+MODEL_PATH = "models/archive/vest_cnn.pth"
 OUTPUT_DIR = "outputs/metrics"
 
 IMAGE_SIZE = 128

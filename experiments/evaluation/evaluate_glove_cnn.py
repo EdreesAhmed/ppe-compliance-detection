@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 # --------------------------------------------------
 
 DATA_DIR = "data/processed/gloves/test"
-MODEL_PATH = "models/glove_cnn.pth"
+MODEL_PATH = "models/archive/glove_cnn.pth"
 OUTPUT_DIR = "outputs/metrics"
 
 IMAGE_SIZE = 128

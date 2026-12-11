@@ -40,3 +40,19 @@ outputs/live_gui_*.jpg
 
 # Temporary GUI backups
 experiments/archive/live_gui_before_*.py
+
+# Final submission packages
+PPE_Final_Technical_Package/
+*.zip
+
+# Local hardware configuration
+technical_export/devices.conf
+technical_export/ppe_launcher.sh
+
+# Temporary hardware backups
+experiments/archive/gate_control_before_*.py
+
+# Credentials
+.env
+*.pem
+*.key

@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 # Configuration
 # --------------------------------------------------
 DATA_DIR = "data/processed/glasses/test"
-MODEL_PATH = "models/glasses_cnn.pth"
+MODEL_PATH = "models/archive/glasses_cnn.pth"
 OUTPUT_DIR = "outputs/metrics"
 
 IMAGE_SIZE = 128

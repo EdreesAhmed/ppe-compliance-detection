@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 # --------------------------------------------------
 
 DATA_DIR = "data/processed/helmet/test"
-MODEL_PATH = "models/helmet_cnn.pth"
+MODEL_PATH = "models/archive/helmet_cnn.pth"
 OUTPUT_DIR = "outputs/metrics"
 
 IMAGE_SIZE = 128
